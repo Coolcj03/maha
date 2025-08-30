@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technician Parts - Mahadeva Electronics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; background: #F1F5F9; color: #0B1220; line-height: 1.6; overflow-x: hidden; }
+
+    header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background: linear-gradient(135deg, #0F172A, #334155); color: #fff; position: sticky; top:0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    header .logo { font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    nav { display: flex; align-items: center; gap: 18px; }
+    nav a { color: #fff; text-decoration: none; font-weight: 600; padding: 8px 14px; border-radius: 20px; transition: .2s ease; }
+    nav a:hover, nav a.active { background: rgba(255,255,255,.1); color: #06B6D4; }
+    .login-btn { background: #06B6D4; color: #fff; padding: 8px 14px; border-radius: 20px; text-decoration: none; font-weight: 600; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 30px 20px; }
+    .page-title { font-size: 2rem; font-weight: 700; margin-bottom: 10px; }
+    .page-sub { color: #64748B; margin-bottom: 20px; }
+
+    .toolbar { display: grid; grid-template-columns: 1fr 200px 200px; gap: 12px; background: #fff; padding: 12px; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.08); margin-bottom: 20px; }
+    .toolbar input, .toolbar select { padding: 10px 12px; border: 1px solid #E2E8F0; border-radius: 10px; font-family: inherit; }
+
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; }
+    .card { background:#fff; border:1px solid #E2E8F0; border-radius:14px; overflow: hidden; display:flex; flex-direction: column; }
+    .thumb { aspect-ratio: 4/3; background: #F8FAFC; display:flex; align-items:center; justify-content:center; font-size: 2rem; }
+    .content { padding: 12px; display:flex; flex-direction: column; gap: 6px; }
+    .title { font-weight: 700; }
+    .meta { font-size: .9rem; color:#64748B; }
+    .price { color:#0EA5E9; font-weight: 700; }
+    .actions { margin-top: 8px; display:flex; gap: 8px; }
+    .btn { padding: 8px 10px; border-radius: 10px; text-decoration: none; font-weight: 600; border: 1px solid #E2E8F0; color:#0F172A; background:#fff; cursor:pointer; }
+    .btn.primary { background: linear-gradient(135deg,#06B6D4,#0891B2); color:#fff; border:0; }
+
+    .empty { text-align:center; padding: 40px 20px; color:#64748B; }
+
+    footer { background:#0F172A; color:#fff; text-align:center; padding: 30px 20px; margin-top: 30px; }
+    .footer-links { display:flex; gap: 24px; justify-content:center; flex-wrap: wrap; margin-bottom: 10px; }
+    .footer-links a { color:#fff; text-decoration:none; font-weight:600; }
+
+    @media (max-width: 1024px) { .grid { grid-template-columns: repeat(3, minmax(0,1fr)); } .toolbar { grid-template-columns: 1fr 1fr 1fr; } }
+    @media (max-width: 640px) { .grid { grid-template-columns: repeat(2, minmax(0,1fr)); } header nav { display:none; } .page-title { font-size: 1.5rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><span>⚡</span> Mahadeva Electronics</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="technician.html">Technician</a>
+      <a href="parts.html" class="active">Parts</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a href="login.html" class="login-btn">Login</a>
+  </header>
+
+  <main class="container">
+    <h1 class="page-title">Technician Parts</h1>
+    <p class="page-sub">Browse available parts for on-site service. Search by name or filter by category and availability.</p>
+
+    <div class="toolbar">
+      <input id="searchInput" type="text" placeholder="Search parts by name or code" />
+      <select id="categoryFilter">
+        <option value="">All Categories</option>
+        <option>TV</option>
+        <option>AC</option>
+        <option>Refrigerator</option>
+        <option>Washing Machine</option>
+        <option>Mixer/Grinder</option>
+        <option>Common</option>
+      </select>
+      <select id="availabilityFilter">
+        <option value="">Any Availability</option>
+        <option value="in_stock">In Stock</option>
+        <option value="low_stock">Low Stock</option>
+        <option value="out_of_stock">Out of Stock</option>
+      </select>
+    </div>
+
+    <div id="partsGrid" class="grid"></div>
+    <div id="emptyState" class="empty" style="display:none;">No parts match your filters.</div>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="technician.html">Technician</a>
+      <a href="parts.html">Parts</a>
+      <a href="contact.html">Contact</a>
+      <a href="about.html">About</a>
+      <a href="https://wa.me/7975461791">WhatsApp</a>
+    </div>
+    <p>&copy; 2025 Mahadeva Electronics</p>
+  </footer>
+
+  <script>
+    // No backend needed - parts data handled locally
+    const API_BASE = '';
+    const DEFAULT_PARTS = [
+      { id: 'TV-BRD-55', name: 'Main Board - 55" TV', category: 'TV', availability: 'in_stock', price: 4200, unit: 'pc', icon: '🖥️' },
+      { id: 'TV-LED-STRIP', name: 'LED Backlight Strip Set', category: 'TV', availability: 'low_stock', price: 1800, unit: 'set', icon: '💡' },
+      { id: 'AC-COMP-15', name: 'Compressor 1.5 Ton (R32)', category: 'AC', availability: 'in_stock', price: 12500, unit: 'pc', icon: '❄️' },
+      { id: 'AC-PCB-UNI', name: 'Universal AC Control PCB', category: 'AC', availability: 'low_stock', price: 2650, unit: 'pc', icon: '🔧' },
+      { id: 'REFR-THERM', name: 'Thermostat Universal', category: 'Refrigerator', availability: 'in_stock', price: 450, unit: 'pc', icon: '🌡️' },
+      { id: 'REFR-GAS-R134', name: 'Refrigerant Gas R134a (450g)', category: 'Refrigerator', availability: 'in_stock', price: 350, unit: 'can', icon: '🧪' },
+      { id: 'WM-PUMP', name: 'Drain Pump 40W', category: 'Washing Machine', availability: 'low_stock', price: 850, unit: 'pc', icon: '🌀' },
+      { id: 'WM-BELT', name: 'Drive Belt 1270 J5', category: 'Washing Machine', availability: 'in_stock', price: 390, unit: 'pc', icon: '🪢' },
+      { id: 'MX-JAR-1L', name: 'Mixer Grinder Jar 1L', category: 'Mixer/Grinder', availability: 'in_stock', price: 600, unit: 'pc', icon: '🥣' },
+      { id: 'MX-BLADE-SS', name: 'Stainless Steel Blade Set', category: 'Mixer/Grinder', availability: 'out_of_stock', price: 250, unit: 'set', icon: '🗡️' },
+      { id: 'COM-CAP-45', name: 'Run Capacitor 45µF', category: 'Common', availability: 'in_stock', price: 180, unit: 'pc', icon: '🔋' },
+      { id: 'COM-RELAY-12V', name: 'Relay 12V/30A', category: 'Common', availability: 'in_stock', price: 120, unit: 'pc', icon: '⚡' }
+    ];
+
+    const STORAGE_KEY = 'techPartsCatalog';
+    const REQUESTS_KEY = 'techPartsRequests';
+
+    function loadParts() {
+      const fromStorage = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (Array.isArray(fromStorage) && fromStorage.length) return fromStorage;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_PARTS));
+      return DEFAULT_PARTS;
+    }
+
+    function saveRequests(requests) {
+      localStorage.setItem(REQUESTS_KEY, JSON.stringify(requests));
+    }
+
+    function getRequests() { return JSON.parse(localStorage.getItem(REQUESTS_KEY)) || []; }
+
+    function render(parts) {
+      const grid = document.getElementById('partsGrid');
+      const empty = document.getElementById('emptyState');
+      grid.innerHTML = '';
+      if (!parts.length) { empty.style.display = 'block'; return; } else { empty.style.display = 'none'; }
+      for (const p of parts) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="thumb">${p.icon || '🔩'}</div>
+          <div class="content">
+            <div class="title">${p.name}</div>
+            <div class="meta">Code: ${p.id} • ${p.category}</div>
+            <div class="meta">Availability: ${labelAvailability(p.availability)}</div>
+            <div class="price">₹${p.price.toLocaleString()} / ${p.unit}</div>
+            <div class="actions">
+              <button class="btn" data-action="details">Details</button>
+              <button class="btn primary" data-action="request">Request</button>
+            </div>
+          </div>`;
+        card.querySelector('[data-action="details"]').addEventListener('click', () => showDetails(p));
+        card.querySelector('[data-action="request"]').addEventListener('click', () => requestPart(p));
+        grid.appendChild(card);
+      }
+    }
+
+    function labelAvailability(a) {
+      if (a === 'in_stock') return 'In Stock';
+      if (a === 'low_stock') return 'Low Stock';
+      if (a === 'out_of_stock') return 'Out of Stock';
+      return a || 'Unknown';
+    }
+
+    function applyFilters() {
+      const text = document.getElementById('searchInput').value.trim().toLowerCase();
+      const cat = document.getElementById('categoryFilter').value;
+      const avail = document.getElementById('availabilityFilter').value;
+      const parts = loadParts();
+      const filtered = parts.filter(p => {
+        const matchText = !text || (p.name.toLowerCase().includes(text) || p.id.toLowerCase().includes(text));
+        const matchCat = !cat || p.category === cat;
+        const matchAvail = !avail || p.availability === avail;
+        return matchText && matchCat && matchAvail;
+      });
+      render(filtered);
+    }
+
+    function showDetails(p) {
+      alert(`${p.name}\nCode: ${p.id}\nCategory: ${p.category}\nAvailability: ${labelAvailability(p.availability)}\nPrice: ₹${p.price.toLocaleString()} / ${p.unit}`);
+    }
+
+    function requestPart(p) {
+      const qty = prompt(`Enter quantity for ${p.name}:`, '1');
+      if (!qty) return;
+      const qn = parseInt(qty, 10);
+      if (!Number.isFinite(qn) || qn <= 0) return alert('Please enter a valid quantity');
+      const name = prompt('Your name (technician):', '');
+      if (!name) return;
+      const phone = prompt('Your phone number:', '');
+      if (!phone) return;
+      const requests = getRequests();
+      const req = { id: `REQ-${Date.now()}`, partId: p.id, partName: p.name, qty: qn, technician: name, phone, at: new Date().toISOString() };
+      requests.push(req);
+      saveRequests(requests);
+      const msg = `Parts Request%0A%0APart: ${p.name} (${p.id})%0AQty: ${qn}%0ATechnician: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0A`;
+      window.open(`https://wa.me/7975461791?text=${msg}`, '_blank');
+      alert('Request submitted via WhatsApp and saved locally.');
+    }
+
+    document.getElementById('searchInput').addEventListener('input', applyFilters);
+    document.getElementById('categoryFilter').addEventListener('change', applyFilters);
+    document.getElementById('availabilityFilter').addEventListener('change', applyFilters);
+
+    // Initial render: load parts from localStorage or defaults
+    (function init() {
+      const savedParts = JSON.parse(localStorage.getItem('parts') || '[]');
+      if (savedParts.length > 0) {
+        render(savedParts);
+      } else {
+        render(loadParts());
+      }
+    })();
+  </script>
+</body>
+</html>
+
+

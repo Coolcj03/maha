@@ -1,0 +1,180 @@
+/* Global Styles */
+:root {
+  --rainbow: linear-gradient(135deg,
+    #ff6b6b 0%, #f7b733 18%, #ffd93d 33%, #6BCB77 50%, #4D96FF 68%, #a78bfa 85%, #ff6b6b 100%);
+  --rainbow-muted: linear-gradient(135deg,
+    rgba(255,107,107,0.9), rgba(247,183,51,0.9), rgba(255,217,61,0.9), rgba(107,203,119,0.9), rgba(77,150,255,0.9), rgba(167,139,250,0.9));
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #F1F5F9;
+  color: #0B1220;
+}
+
+/* Navbar */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: var(--rainbow);
+  background-size: 300% 300%;
+  animation: gradientShift 18s ease infinite;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header .logo {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+nav a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #06B6D4;
+}
+
+/* Hero Section */
+.hero {
+  background: url('electronics-banner.jpg') center/cover no-repeat;
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+}
+
+.btn {
+  background: var(--rainbow-muted);
+  background-size: 200% 200%;
+  color: white;
+  padding: 12px 25px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.25s ease, filter 0.25s ease, background-position 0.6s ease;
+}
+
+.btn:hover {
+  background-position: 100% 0%;
+  filter: saturate(85%) brightness(0.98);
+  transform: translateY(-1px);
+}
+
+/* Highlights */
+.highlights {
+  display: flex;
+  justify-content: space-around;
+  padding: 50px 20px;
+  background: #E2E8F0;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  margin: 10px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+  width: 250px;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+/* CTA */
+.cta {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--rainbow);
+  background-size: 300% 300%;
+  animation: gradientShift 20s ease infinite;
+  color: white;
+}
+
+.cta h2 {
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+.cta p {
+  margin-bottom: 30px;
+  font-size: 1.2rem;
+}
+
+/* Footer */
+footer {
+  background: linear-gradient(135deg, #0F172A 0%, #0d47a1 40%, #4D96FF 100%);
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+/* Optional Utilities */
+.gradient-text {
+  background: var(--rainbow);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtle-desaturate:hover {
+  filter: saturate(85%) brightness(0.98);
+}
+
+.rainbow-border {
+  position: relative;
+}
+.rainbow-border::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: var(--rainbow);
+  z-index: -1;
+}

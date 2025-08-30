@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Mahadeva Electronics</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-header {
+            background: var(--rainbow);
+            background-size: 300% 300%;
+            animation: gradientShift 18s ease infinite;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .admin-nav {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .admin-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .admin-nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .admin-nav a.active {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .admin-container {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .admin-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .admin-section h2 {
+            color: #0F172A;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #E5E7EB;
+            padding-bottom: 0.5rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--rainbow-muted);
+            background-size: 200% 200%;
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            background-position: 100% 0%;
+            filter: saturate(85%) brightness(0.98);
+            transform: translateY(-2px);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .technician-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 10px;
+            border: 2px solid #E5E7EB;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #4D96FF;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .submit-btn {
+            background: var(--rainbow-muted);
+            background-size: 200% 200%;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            grid-column: 1 / -1;
+        }
+        
+        .submit-btn:hover {
+            background-position: 100% 0%;
+            filter: saturate(85%) brightness(0.98);
+            transform: translateY(-1px);
+        }
+        
+        .technician-list {
+            margin-top: 2rem;
+        }
+        
+        .technician-item {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .technician-info h4 {
+            margin: 0 0 0.5rem 0;
+            color: #0F172A;
+        }
+        
+        .technician-info p {
+            margin: 0;
+            color: #64748B;
+            font-size: 0.9rem;
+        }
+        
+        .technician-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .edit-btn {
+            background: #3B82F6;
+            color: white;
+        }
+        
+        .delete-btn {
+            background: #EF4444;
+            color: white;
+        }
+        
+        .action-btn:hover {
+            filter: brightness(0.9);
+            transform: translateY(-1px);
+        }
+        
+        .feedback-item {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feedback-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .feedback-customer {
+            font-weight: 600;
+            color: #0F172A;
+        }
+        
+        .feedback-subject {
+            background: #E0E7FF;
+            color: #3730A3;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .feedback-message {
+            background: white;
+            border: 1px solid #E5E7EB;
+            border-radius: 6px;
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            color: #374151;
+        }
+        
+        .admin-reply {
+            background: #F0F9FF;
+            border: 1px solid #0EA5E9;
+            border-radius: 6px;
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            color: #0C4A6E;
+        }
+        
+        .admin-reply strong {
+            color: #0369A1;
+        }
+        
+        .logout-btn {
+            background: rgba(239, 68, 68, 0.9);
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 1);
+            transform: translateY(-1px);
+        }
+        
+        .image-thumb {
+            width: 70px;
+            height: 70px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid #E5E7EB;
+        }
+        .image-thumb-wrapper {
+            position: relative;
+        }
+        .image-thumb-remove {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: #EF4444;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 768px) {
+            .technician-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="admin-header">
+        <div class="logo">
+            <h2>🔧 Admin Dashboard</h2>
+        </div>
+        <nav class="admin-nav">
+            <a href="#dashboard" class="active" onclick="showSection('dashboard')">📊 Dashboard</a>
+            <a href="#technicians" onclick="showSection('technicians')">👨‍🔧 Technicians</a>
+            <a href="#bookings" onclick="showSection('bookings')">📅 Bookings</a>
+            <a href="#products" onclick="showSection('products')">📦 Products</a>
+            <a href="#parts" onclick="showSection('parts')">🧩 Parts</a>
+            <a href="#feedback" onclick="showSection('feedback')">💬 Feedback</a>
+            <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+        </nav>
+    </header>
+
+    <div class="admin-container">
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="admin-section">
+            <h2 class="gradient-text">Dashboard Overview</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card" id="statBookings" role="button" tabindex="0" style="cursor:pointer">
+                    <div class="stat-number" id="totalBookings">0</div>
+                    <div class="stat-label">Total Bookings</div>
+                </div>
+                <div class="stat-card" id="statTechs" role="button" tabindex="0" style="cursor:pointer">
+                    <div class="stat-number" id="activeTechnicians">0</div>
+                    <div class="stat-label">Active Technicians</div>
+                </div>
+                <div class="stat-card" id="statPending" role="button" tabindex="0" style="cursor:pointer">
+                    <div class="stat-number" id="pendingRequests">0</div>
+                    <div class="stat-label">Pending Requests</div>
+                </div>
+                <div class="stat-card" id="statCompleted" role="button" tabindex="0" style="cursor:pointer">
+                    <div class="stat-number" id="completedJobs">0</div>
+                    <div class="stat-label">Completed Jobs</div>
+                </div>
+                <div class="stat-card" id="statProducts" role="button" tabindex="0" style="cursor:pointer">
+                    <div class="stat-number" id="totalProducts">0</div>
+                    <div class="stat-label">Total Products</div>
+                </div>
+                <div class="stat-card" id="statParts" role="button" tabindex="0" style="cursor:pointer">
+                    <div class="stat-number" id="totalParts">0</div>
+                    <div class="stat-label">Total Parts</div>
+                </div>
+                <div class="stat-card" id="statFeedback" role="button" tabindex="0" style="cursor:pointer">
+                    <div class="stat-number" id="totalFeedback">0</div>
+                    <div class="stat-label">Customer Feedback</div>
+                </div>
+            </div>
+            
+            <div class="admin-section">
+                <h3 class="gradient-text">Quick Manage</h3>
+                <div style="display:grid; gap:16px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));">
+                    <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:14px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                            <strong>Products</strong>
+                            <div>
+                                <button class="action-btn edit-btn" onclick="showSection('products')">Manage</button>
+                                <button class="action-btn" style="background:#10B981; color:#fff;" onclick="goAddProduct()">➕ Add</button>
+                            </div>
+                        </div>
+                        <div id="dashboardProductsPreview"></div>
+                    </div>
+                    <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:14px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                            <strong>Parts</strong>
+                            <div>
+                                <button class="action-btn edit-btn" onclick="showSection('parts')">Manage</button>
+                                <button class="action-btn" style="background:#10B981; color:#fff;" onclick="goAddPart()">➕ Add</button>
+                            </div>
+                        </div>
+                        <div id="dashboardPartsPreview"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technicians Section -->
+        <div id="technicians" class="admin-section" style="display: none;">
+            <h2 class="gradient-text">Technician Management</h2>
+            
+            <form id="technicianForm" class="technician-form">
+                <div class="form-group">
+                    <label for="techName">Technician Name</label>
+                    <input type="text" id="techName" name="techName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="techPhone">Phone Number</label>
+                    <input type="tel" id="techPhone" name="techPhone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="techSpecialty">Specialty</label>
+                    <select id="techSpecialty" name="techSpecialty" required>
+                        <option value="">Select Specialty</option>
+                        <option value="TV/Electronics">TV/Electronics</option>
+                        <option value="Mobile/Computer">Mobile/Computer</option>
+                        <option value="Home Appliances">Home Appliances</option>
+                        <option value="General">General</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="techStatus">Status</label>
+                    <select id="techStatus" name="techStatus" required>
+                        <option value="Available">Available</option>
+                        <option value="Busy">Busy</option>
+                        <option value="Offline">Offline</option>
+                    </select>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="techAddress">Address</label>
+                    <textarea id="techAddress" name="techAddress" rows="3" required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">➕ Add Technician</button>
+            </form>
+            
+            <div class="technician-list" id="technicianList">
+                <!-- Technicians will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Bookings Section -->
+        <div id="bookings" class="admin-section" style="display: none;">
+            <h2 class="gradient-text">Booking Management</h2>
+            
+            <div id="bookingsList">
+                <!-- Bookings will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Products Section -->
+        <div id="products" class="admin-section" style="display: none;">
+            <h2 class="gradient-text">Product Management</h2>
+            
+            <form id="productForm" class="technician-form">
+                <div class="form-group">
+                    <label for="productName">Product Name</label>
+                    <input type="text" id="productName" name="productName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productPrice">Price (₹)</label>
+                    <input type="number" id="productPrice" name="productPrice" min="0" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productCategory">Category</label>
+                    <select id="productCategory" name="productCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="tv">TV/Electronics</option>
+                        <option value="mobile">Mobile/Computer</option>
+                        <option value="laptop">Laptop</option>
+                        <option value="accessories">Accessories</option>
+                        <option value="home">Home Appliances</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productImage">Product Icon</label>
+                    <select id="productImage" name="productImage" required>
+                        <option value="">Select Icon</option>
+                        <option value="📺">📺 TV</option>
+                        <option value="📱">📱 Mobile</option>
+                        <option value="💻">💻 Laptop</option>
+                        <option value="🎧">🎧 Accessories</option>
+                        <option value="❄️">❄️ AC</option>
+                        <option value="🧺">🧺 Washing Machine</option>
+                        <option value="🔋">🔋 Power Bank</option>
+                    </select>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="productImages">Product Images (you can select multiple)</label>
+                    <input type="file" id="productImages" name="productImages" accept="image/*" multiple>
+                    <small style="color:#64748B; margin-top:6px;">PNG/JPG, multiple files allowed. First image will be shown as thumbnail.</small>
+                    <div id="imagePreview" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;"></div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="productFeatures">Features</label>
+                    <textarea id="productFeatures" name="productFeatures" rows="3" placeholder="Enter product features separated by •" required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">➕ Add Product</button>
+            </form>
+            
+            <div class="technician-list" id="productList">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Parts Section -->
+        <div id="parts" class="admin-section" style="display: none;">
+            <h2 class="gradient-text">Technician Parts Management</h2>
+
+            <form id="partForm" class="technician-form">
+                <div class="form-group">
+                    <label for="partId">Part Code</label>
+                    <input type="text" id="partId" name="partId" placeholder="e.g., TV-BRD-55" required>
+                </div>
+                <div class="form-group">
+                    <label for="partName">Part Name</label>
+                    <input type="text" id="partName" name="partName" placeholder="e.g., Main Board - 55\" TV" required>
+                </div>
+                <div class="form-group">
+                    <label for="partCategory">Category</label>
+                    <select id="partCategory" name="partCategory" required>
+                        <option value="">Select Category</option>
+                        <option>TV</option>
+                        <option>AC</option>
+                        <option>Refrigerator</option>
+                        <option>Washing Machine</option>
+                        <option>Mixer/Grinder</option>
+                        <option>Common</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="partAvailability">Availability</label>
+                    <select id="partAvailability" name="partAvailability" required>
+                        <option value="in_stock">In Stock</option>
+                        <option value="low_stock">Low Stock</option>
+                        <option value="out_of_stock">Out of Stock</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="partPrice">Price (₹)</label>
+                    <input type="number" id="partPrice" name="partPrice" min="0" step="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="partUnit">Unit</label>
+                    <input type="text" id="partUnit" name="partUnit" placeholder="pc / set / can" required>
+                </div>
+                <div class="form-group full-width">
+                    <label for="partIcon">Icon (emoji)</label>
+                    <input type="text" id="partIcon" name="partIcon" placeholder="e.g., 🖥️ / ❄️ / 🧪">
+                </div>
+                <button type="submit" class="submit-btn">➕ Add Part</button>
+            </form>
+
+            <div class="technician-list" id="partsList"></div>
+        </div>
+
+        <!-- Feedback Section -->
+        <div id="feedback" class="admin-section" style="display: none;">
+            <h2 class="gradient-text">Customer Feedback Management</h2>
+            
+            <div id="feedbackList">
+                <!-- Feedback will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script>
+        // API_BASE is now set by config.js
+        function authHeaders(json=true){
+            const headers = {};
+            const t = sessionStorage.getItem('adminToken');
+            if (t) headers['Authorization'] = `Token ${t}`;
+            if (json) headers['Content-Type'] = 'application/json';
+            return headers;
+        }
+        // Check admin authentication
+        if (sessionStorage.getItem('adminLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        // Load dashboard data
+        loadDashboardData();
+        loadTechnicians();
+        loadBookings();
+        loadProducts();
+        loadPartsAdmin();
+        loadFeedback();
+        renderDashboardPreviews();
+
+        // Make stat cards navigable (click + keyboard) and sync URL hash
+        const byId = (id) => document.getElementById(id);
+        const navigateTo = (section) => {
+            showSection(section);
+            try { history.replaceState(null, '', `#${section}`); } catch(_) {}
+        };
+        const wireCard = (id, section) => {
+            const el = byId(id);
+            if (!el) return;
+            const go = () => navigateTo(section);
+            el.addEventListener('click', go);
+            el.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+            });
+        };
+        wireCard('statBookings', 'bookings');
+        wireCard('statTechs', 'technicians');
+        wireCard('statPending', 'bookings');
+        wireCard('statCompleted', 'bookings');
+        wireCard('statProducts', 'products');
+        wireCard('statParts', 'parts');
+        wireCard('statFeedback', 'feedback');
+
+        // Open section from URL hash on load and when hash changes
+        const openFromHash = () => {
+            const hash = (location.hash || '').replace('#', '').trim();
+            if (!hash) return;
+            const valid = ['dashboard','technicians','bookings','products','parts','feedback'];
+            if (valid.includes(hash)) showSection(hash);
+        };
+        openFromHash();
+        window.addEventListener('hashchange', openFromHash);
+
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.admin-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).style.display = 'block';
+            
+            // Update active nav
+            document.querySelectorAll('.admin-nav a').forEach(link => {
+                link.classList.remove('active');
+            });
+            // Highlight matching nav item if present
+            const targetLink = Array.from(document.querySelectorAll('.admin-nav a')).find(a => a.getAttribute('href') === `#${sectionName}`);
+            if (targetLink) targetLink.classList.add('active');
+        }
+
+        async function loadDashboardData() {
+            try {
+                const [products, technicians, bookings, feedback, parts] = await Promise.all([
+                    fetch(`${API_BASE}/api/products/`).then(r=>r.json()).catch(()=>[]),
+                    fetch(`${API_BASE}/api/technicians/`).then(r=>r.json()).catch(()=>[]),
+                    fetch(`${API_BASE}/api/bookings/`).then(r=>r.json()).catch(()=>[]),
+                    fetch(`${API_BASE}/api/feedback/`).then(r=>r.json()).catch(()=>[]),
+                    fetch(`${API_BASE}/api/parts/`).then(r=>r.json()).catch(()=>[]),
+                ]);
+                document.getElementById('totalBookings').textContent = bookings.length;
+                document.getElementById('activeTechnicians').textContent = technicians.filter(t => t.status === 'Available').length;
+                document.getElementById('pendingRequests').textContent = bookings.filter(b => (b.status||'')==='Pending').length;
+                document.getElementById('completedJobs').textContent = bookings.filter(b => (b.status||'')==='Completed').length;
+                document.getElementById('totalProducts').textContent = products.length;
+                document.getElementById('totalFeedback').textContent = feedback.length;
+                const totalPartsEl = document.getElementById('totalParts');
+                if (totalPartsEl) totalPartsEl.textContent = parts.length;
+            } catch (e) {
+                console.warn('Dashboard load error', e);
+            }
+        }
+
+        function updateDashboardStats() {
+            loadDashboardData();
+            renderDashboardPreviews();
+        }
+
+        function renderDashboardPreviews() {
+            // Products preview
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const pWrap = document.getElementById('dashboardProductsPreview');
+            if (pWrap) {
+                if (products.length === 0) {
+                    pWrap.innerHTML = '<p style="color:#64748B;">No products yet.</p>';
+                } else {
+                    const top = products.slice(0, 5);
+                    pWrap.innerHTML = top.map((pr, i) => `
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #E5E7EB;">
+                          <div style="display:flex; gap:10px; align-items:center;">
+                            <span>${pr.image || '📦'}</span>
+                            <div>
+                              <div style="font-weight:600;">${pr.name}</div>
+                              <div style="color:#64748B; font-size:12px;">₹${(pr.price||0).toLocaleString()} • ${pr.category}</div>
+                            </div>
+                          </div>
+                          <div style="display:flex; gap:6px;">
+                            <button class="action-btn edit-btn" onclick="showSection('products'); editProduct(${i})">Edit</button>
+                            <button class="action-btn delete-btn" onclick="showSection('products'); deleteProduct(${i})">Delete</button>
+                          </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            // Parts preview
+            const parts = JSON.parse(localStorage.getItem('techPartsCatalog') || '[]');
+            const partsWrap = document.getElementById('dashboardPartsPreview');
+            if (partsWrap) {
+                if (parts.length === 0) {
+                    partsWrap.innerHTML = '<p style="color:#64748B;">No parts yet.</p>';
+                } else {
+                    const top = parts.slice(0, 5);
+                    partsWrap.innerHTML = top.map((pt, idx) => `
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #E5E7EB;">
+                          <div style="display:flex; gap:10px; align-items:center;">
+                            <span>${pt.icon || '🔩'}</span>
+                            <div>
+                              <div style="font-weight:600;">${pt.name}</div>
+                              <div style="color:#64748B; font-size:12px;">${pt.id} • ${pt.category} • ₹${(pt.price||0).toLocaleString()}</div>
+                            </div>
+                          </div>
+                          <div style="display:flex; gap:6px;">
+                            <button class="action-btn edit-btn" onclick="showSection('parts'); editPart(${idx})">Edit</button>
+                            <button class="action-btn delete-btn" onclick="showSection('parts'); deletePart(${idx})">Delete</button>
+                          </div>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        function goAddProduct() { showSection('products'); document.querySelector('#productForm .submit-btn').scrollIntoView({behavior:'smooth'}); }
+        function goAddPart() { showSection('parts'); document.querySelector('#partForm .submit-btn').scrollIntoView({behavior:'smooth'}); }
+
+        function loadTechnicians() {
+            const technicians = JSON.parse(localStorage.getItem('technicians') || '[]');
+            const technicianList = document.getElementById('technicianList');
+            
+            if (technicians.length === 0) {
+                technicianList.innerHTML = '<p>No technicians added yet.</p>';
+                return;
+            }
+            
+            technicianList.innerHTML = technicians.map((tech, index) => `
+                <div class="technician-item">
+                    <div class="technician-info">
+                        <h4>${tech.name}</h4>
+                        <p>📱 ${tech.phone} | 🔧 ${tech.specialty} | 📍 ${tech.status}</p>
+                        <p>🏠 ${tech.address}</p>
+                    </div>
+                    <div class="technician-actions">
+                        <button class="action-btn edit-btn" onclick="editTechnician(${index})">✏️ Edit</button>
+                        <button class="action-btn delete-btn" onclick="deleteTechnician(${index})">🗑️ Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function loadBookings() {
+            const bookingsList = document.getElementById('bookingsList');
+            let bookings = [];
+            try { bookings = await fetch(`${API_BASE}/api/bookings/`).then(r=>r.json()); } catch {}
+            if (!Array.isArray(bookings) || bookings.length === 0) {
+                bookingsList.innerHTML = '<p>No bookings found.</p>';
+                return;
+            }
+            bookingsList.innerHTML = bookings.map(booking => `
+                <div class="technician-item">
+                    <div class="technician-info">
+                        <h4>${booking.customer_name}</h4>
+                        <p>📱 ${booking.phone} | 🔧 ${booking.issue} | 📅 ${booking.date}</p>
+                        <p>📍 ${booking.address} • ${booking.status}</p>
+                    </div>
+                    <div class="technician-actions">
+                        <button class="action-btn edit-btn" onclick="assignTechnician('${booking.id}')">👨‍🔧 Assign</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadProducts() {
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            const wrap = document.getElementById('productList');
+            if (!wrap) return;
+            if (products.length === 0) {
+                wrap.innerHTML = '<p>No products added yet. Use the form above to add one.</p>';
+                return;
+            }
+            wrap.innerHTML = products.map((p, i) => `
+                <div class="technician-item">
+                  <div class="technician-info">
+                    <h4>${p.name}</h4>
+                    <p>💰 ₹${(p.price||0).toLocaleString()} | 🔖 ${p.category} | ${p.image || '📦'} Icon</p>
+                    <p style="color:#475569; font-size:0.9rem;">${(p.features||'').substring(0,120)}${(p.features||'').length>120?'…':''}</p>
+                  </div>
+                  <div class="technician-actions">
+                    <button class="action-btn edit-btn" onclick="editProduct(${i})">✏️ Edit</button>
+                    <button class="action-btn delete-btn" onclick="deleteProduct(${i})">🗑️ Delete</button>
+                  </div>
+                </div>
+            `).join('');
+        }
+
+        function loadFeedback() {
+            const feedback = JSON.parse(localStorage.getItem('customerFeedback') || '[]');
+            const wrap = document.getElementById('feedbackList');
+            if (!wrap) return;
+            if (feedback.length === 0) {
+                wrap.innerHTML = '<p>No feedback received yet.</p>';
+                return;
+            }
+            wrap.innerHTML = feedback.map((f, i) => `
+                <div class="feedback-item">
+                  <div class="feedback-header">
+                    <span class="feedback-customer">${f.name || 'Customer'} — ${f.phone || ''}</span>
+                    <span class="feedback-subject">${f.subject || 'Message'}</span>
+                  </div>
+                  <div class="feedback-message">${(f.message||'').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>
+                  ${f.reply ? `<div class='admin-reply'><strong>Reply:</strong> ${f.reply}</div>` : ''}
+                  <div class="technician-actions">
+                    <button class="action-btn edit-btn" onclick="replyToFeedback(${i})">↩️ Reply</button>
+                    <button class="action-btn delete-btn" onclick="deleteFeedback(${i})">🗑️ Delete</button>
+                  </div>
+                </div>
+            `).join('');
+        }
+
+        // Handle technician form submission
+        document.getElementById('technicianForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const payload = {
+                name: formData.get('techName'),
+                phone: formData.get('techPhone'),
+                specialty: formData.get('techSpecialty'),
+                status: formData.get('techStatus'),
+                address: formData.get('techAddress')
+            };
+            const resp = await fetch(`${API_BASE}/api/technicians/`, { method:'POST', headers: authHeaders(), body: JSON.stringify(payload)});
+            if (!resp.ok) { alert('Failed to add technician'); return; }
+            loadTechnicians();
+            e.target.reset();
+            alert('Technician added successfully!');
+            updateDashboardStats();
+        });
+
+        function editTechnician(index) {
+            const technicians = JSON.parse(localStorage.getItem('technicians') || '[]');
+            const tech = technicians[index];
+            
+            // Populate form
+            document.getElementById('techName').value = tech.name;
+            document.getElementById('techPhone').value = tech.phone;
+            document.getElementById('techSpecialty').value = tech.specialty;
+            document.getElementById('techStatus').value = tech.status;
+            document.getElementById('techAddress').value = tech.address;
+            
+            // Change button text
+            document.querySelector('.submit-btn').textContent = '✏️ Update Technician';
+            
+            // Store editing index
+            sessionStorage.setItem('editingIndex', index);
+        }
+
+        async function deleteTechnician(index) {
+            if (!confirm('Delete this technician?')) return;
+            // Reload list to get ids
+            const list = await fetch(`${API_BASE}/api/technicians/`).then(r=>r.json()).catch(()=>[]);
+            const item = list[index];
+            if (!item) return;
+            await fetch(`${API_BASE}/api/technicians/${item.id}/`, { method:'DELETE', headers: authHeaders(false)});
+            loadTechnicians();
+            updateDashboardStats();
+        }
+
+        async function assignTechnician(bookingId) {
+            const techs = await fetch(`${API_BASE}/api/technicians/`).then(r=>r.json()).catch(()=>[]);
+            const available = techs.filter(t=>t.status==='Available');
+            if (available.length===0) { alert('No available technicians at the moment.'); return; }
+            const selected = available[0];
+            await fetch(`${API_BASE}/api/bookings/${bookingId}/assign/`, { method:'POST', headers: authHeaders(), body: JSON.stringify({ technician_id: selected.id })});
+            alert(`Technician ${selected.name} has been assigned.`);
+            loadBookings();
+        }
+
+        // Handle product form submission
+        document.getElementById('productForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const product = {
+                name: formData.get('productName'),
+                price: parseFloat(formData.get('productPrice')),
+                category: formData.get('productCategory'),
+                icon: formData.get('productImage'),
+                features: formData.get('productFeatures')
+            };
+            const editingIndex = sessionStorage.getItem('editingProductIndex');
+            
+            if (editingIndex !== null) {
+                const list = await fetch(`${API_BASE}/api/products/`).then(r=>r.json()).catch(()=>[]);
+                const existing = list[editingIndex];
+                if (existing) {
+                    await fetch(`${API_BASE}/api/products/${existing.id}/`, { method:'PATCH', headers: authHeaders(), body: JSON.stringify(product)});
+                }
+                sessionStorage.removeItem('editingProductIndex');
+                document.querySelector('#productForm .submit-btn').textContent = '➕ Add Product';
+                alert('Product updated successfully!');
+            } else {
+                const resp = await fetch(`${API_BASE}/api/products/`, { method:'POST', headers: authHeaders(), body: JSON.stringify(product)});
+                if (!resp.ok) { alert('Failed to add product'); return; }
+                const created = await resp.json();
+                // Upload images if selected
+                if (productImagesInput && productImagesInput.files && productImagesInput.files.length) {
+                    const fd = new FormData();
+                    for (const f of productImagesInput.files) fd.append('images', f);
+                    await fetch(`${API_BASE}/api/products/${created.id}/upload_images/`, { method:'POST', headers: authHeaders(false), body: fd });
+                }
+                alert('Product added successfully!');
+            }
+            updateDashboardStats();
+            loadProducts();
+            e.target.reset();
+            selectedImagesBase64 = [];
+            imagePreview.innerHTML = '';
+        });
+
+        async function editProduct(index) {
+            const products = await fetch(`${API_BASE}/api/products/`).then(r=>r.json()).catch(()=>[]);
+            const product = products[index];
+            
+            // Populate form
+            document.getElementById('productName').value = product.name;
+            document.getElementById('productPrice').value = product.price;
+            document.getElementById('productCategory').value = product.category;
+            document.getElementById('productImage').value = product.icon;
+            document.getElementById('productFeatures').value = product.features;
+            
+            // Reset previews to existing images
+            selectedImagesBase64 = product.images || [];
+            renderImagePreview(selectedImagesBase64);
+            if (productImagesInput) productImagesInput.value = '';
+            
+            // Change button text and add cancel button
+            const submitBtn = document.querySelector('#productForm .submit-btn');
+            submitBtn.textContent = '✏️ Update Product';
+            
+            if (!document.getElementById('cancelEditBtn')) {
+                const cancelBtn = document.createElement('button');
+                cancelBtn.type = 'button';
+                cancelBtn.id = 'cancelEditBtn';
+                cancelBtn.className = 'submit-btn';
+                cancelBtn.style.background = '#6B7280';
+                cancelBtn.style.marginLeft = '10px';
+                cancelBtn.textContent = '❌ Cancel Edit';
+                cancelBtn.onclick = cancelEdit;
+                submitBtn.parentNode.appendChild(cancelBtn);
+            }
+            
+            sessionStorage.setItem('editingProductIndex', index);
+        }
+
+        function cancelEdit() {
+            document.getElementById('productForm').reset();
+            document.querySelector('#productForm .submit-btn').textContent = '➕ Add Product';
+            const cancelBtn = document.getElementById('cancelEditBtn');
+            if (cancelBtn) cancelBtn.remove();
+            sessionStorage.removeItem('editingProductIndex');
+            selectedImagesBase64 = [];
+            imagePreview.innerHTML = '';
+        }
+
+        async function deleteProduct(index) {
+            if (!confirm('Delete this product?')) return;
+            const products = await fetch(`${API_BASE}/api/products/`).then(r=>r.json()).catch(()=>[]);
+            const product = products[index];
+            if (!product) return;
+            await fetch(`${API_BASE}/api/products/${product.id}/`, { method:'DELETE', headers: authHeaders(false)});
+            loadProducts();
+            updateDashboardStats();
+        }
+
+        async function replyToFeedback(index) {
+            const feedback = await fetch(`${API_BASE}/api/feedback/`).then(r=>r.json()).catch(()=>[]);
+            const item = feedback[index];
+            
+            const reply = prompt(`Reply to ${item.name}'s feedback:\n\nOriginal message: ${item.message}\n\nYour reply:`);
+            
+            if (reply && reply.trim()) {
+                await fetch(`${API_BASE}/api/feedback/${item.id}/`, { method:'PATCH', headers: authHeaders(), body: JSON.stringify({ reply: reply.trim() })});
+                loadFeedback();
+                updateDashboardStats();
+                alert('Reply saved.');
+            }
+        }
+
+        async function deleteFeedback(index) {
+            if (!confirm('Delete this feedback?')) return;
+            const feedback = await fetch(`${API_BASE}/api/feedback/`).then(r=>r.json()).catch(()=>[]);
+            const item = feedback[index];
+            if (!item) return;
+            await fetch(`${API_BASE}/api/feedback/${item.id}/`, { method:'DELETE', headers: authHeaders(false)});
+            loadFeedback();
+            updateDashboardStats();
+        }
+
+        // ===== Parts Management (CRUD) =====
+        const PARTS_STORAGE_KEY = 'techPartsCatalog';
+        function getParts() { return JSON.parse(localStorage.getItem(PARTS_STORAGE_KEY) || '[]'); }
+        function setParts(parts) { localStorage.setItem(PARTS_STORAGE_KEY, JSON.stringify(parts)); }
+        function labelAvailability(a) { return a === 'in_stock' ? 'In Stock' : a === 'low_stock' ? 'Low Stock' : a === 'out_of_stock' ? 'Out of Stock' : (a || 'Unknown'); }
+
+        async function loadPartsAdmin() {
+            const list = document.getElementById('partsList');
+            if (!list) return;
+            let parts = [];
+            try { parts = await fetch(`${API_BASE}/api/parts/`).then(r=>r.json()); } catch {}
+            if (parts.length === 0) { list.innerHTML = '<p>No parts added yet.</p>'; return; }
+            list.innerHTML = parts.map((p, i) => `
+                <div class="technician-item">
+                  <div class="technician-info">
+                    <h4>${p.name} <small style="color:#64748B; font-weight:600;">(${p.code})</small></h4>
+                    <p>${p.icon || '🔩'} ${p.category} • ${labelAvailability(p.availability)} • ₹${(p.price||0).toLocaleString()} / ${p.unit||'pc'}</p>
+                  </div>
+                  <div class="technician-actions">
+                    <button class="action-btn edit-btn" onclick="editPart(${i})">✏️ Edit</button>
+                    <button class="action-btn delete-btn" onclick="deletePart(${i})">🗑️ Delete</button>
+                  </div>
+                </div>
+            `).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const partForm = document.getElementById('partForm');
+            if (partForm) {
+                partForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const fd = new FormData(e.target);
+                    const part = {
+                        code: (fd.get('partId')||'').trim(),
+                        name: (fd.get('partName')||'').trim(),
+                        category: fd.get('partCategory'),
+                        availability: fd.get('partAvailability'),
+                        price: parseInt(fd.get('partPrice'), 10) || 0,
+                        unit: (fd.get('partUnit')||'pc').trim(),
+                        icon: (fd.get('partIcon')||'').trim()
+                    };
+                    const editingIndex = sessionStorage.getItem('editingPartIndex');
+                    if (editingIndex !== null) {
+                        const list = await fetch(`${API_BASE}/api/parts/`).then(r=>r.json()).catch(()=>[]);
+                        const existing = list[parseInt(editingIndex,10)];
+                        if (existing) await fetch(`${API_BASE}/api/parts/${existing.id}/`, { method:'PATCH', headers: authHeaders(), body: JSON.stringify(part)});
+                        sessionStorage.removeItem('editingPartIndex');
+                        partForm.querySelector('.submit-btn').textContent = '➕ Add Part';
+                        const cancelBtn = document.getElementById('cancelPartEditBtn');
+                        if (cancelBtn) cancelBtn.remove();
+                        alert('Part updated successfully!');
+                    } else {
+                        await fetch(`${API_BASE}/api/parts/`, { method:'POST', headers: authHeaders(), body: JSON.stringify(part)});
+                        alert('Part added successfully!');
+                    }
+                    loadPartsAdmin();
+                    updateDashboardStats();
+                    partForm.reset();
+                });
+            }
+        });
+
+        async function editPart(index) {
+            const parts = await fetch(`${API_BASE}/api/parts/`).then(r=>r.json()).catch(()=>[]);
+            const p = parts[index];
+            document.getElementById('partId').value = p.code;
+            document.getElementById('partName').value = p.name;
+            document.getElementById('partCategory').value = p.category;
+            document.getElementById('partAvailability').value = p.availability;
+            document.getElementById('partPrice').value = p.price;
+            document.getElementById('partUnit').value = p.unit;
+            document.getElementById('partIcon').value = p.icon || '';
+            const submitBtn = document.querySelector('#partForm .submit-btn');
+            submitBtn.textContent = '✏️ Update Part';
+            if (!document.getElementById('cancelPartEditBtn')) {
+                const cancelBtn = document.createElement('button');
+                cancelBtn.type = 'button';
+                cancelBtn.id = 'cancelPartEditBtn';
+                cancelBtn.className = 'submit-btn';
+                cancelBtn.style.background = '#6B7280';
+                cancelBtn.style.marginLeft = '10px';
+                cancelBtn.textContent = '❌ Cancel Edit';
+                cancelBtn.onclick = cancelPartEdit;
+                submitBtn.parentNode.appendChild(cancelBtn);
+            }
+            sessionStorage.setItem('editingPartIndex', String(index));
+        }
+
+        function cancelPartEdit() {
+            const form = document.getElementById('partForm');
+            if (!form) return;
+            form.reset();
+            const submitBtn = document.querySelector('#partForm .submit-btn');
+            if (submitBtn) submitBtn.textContent = '➕ Add Part';
+            const cancelBtn = document.getElementById('cancelPartEditBtn');
+            if (cancelBtn) cancelBtn.remove();
+            sessionStorage.removeItem('editingPartIndex');
+        }
+
+        async function deletePart(index) {
+            if (!confirm('Delete this part?')) return;
+            const parts = await fetch(`${API_BASE}/api/parts/`).then(r=>r.json()).catch(()=>[]);
+            const p = parts[index];
+            if (!p) return;
+            await fetch(`${API_BASE}/api/parts/${p.id}/`, { method:'DELETE', headers: authHeaders(false)});
+            loadPartsAdmin();
+            updateDashboardStats();
+        }
+
+        function logout() {
+            sessionStorage.removeItem('adminLoggedIn');
+            sessionStorage.removeItem('adminEmail');
+            window.location.href = 'login.html';
+        }
+
+        // Image selection and preview handling
+        const productImagesInput = document.getElementById('productImages');
+        const imagePreview = document.getElementById('imagePreview');
+        let selectedImagesBase64 = []; // holds newly selected images for current form session
+
+        if (productImagesInput) {
+            productImagesInput.addEventListener('change', async (e) => {
+                const files = Array.from(e.target.files || []);
+                selectedImagesBase64 = await Promise.all(files.map(file => fileToBase64(file)));
+                renderImagePreview(selectedImagesBase64);
+            });
+        }
+
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderImagePreview(base64Images) {
+            imagePreview.innerHTML = base64Images.map((src, idx) => `
+                <div class="image-thumb-wrapper">
+                    <img class="image-thumb" src="${src}" alt="image ${idx+1}" />
+                </div>
+            `).join('');
+        }
+    </script>
+</body>
+</html>

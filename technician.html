@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technician Booking - Mahadeva Electronics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #F1F5F9;
+      color: #0B1220;
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: linear-gradient(135deg, #0F172A, #334155);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    header .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    nav { display: flex; align-items: center; gap: 20px; }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 16px;
+      margin: 0 5px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover, nav a.active { background: rgba(255,255,255,0.1); color: #06B6D4; }
+
+    .user-section { display: flex; align-items: center; gap: 15px; }
+    .cart-icon { position: relative; background: rgba(255,255,255,0.1); padding: 10px; border-radius: 50%; cursor: pointer; transition: all 0.3s ease; }
+    .cart-icon:hover { background: rgba(255,255,255,0.2); transform: scale(1.05); }
+    .cart-count { position: absolute; top: -5px; right: -5px; background: #06B6D4; color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: bold; }
+    .login-btn { background: #06B6D4; color: white; padding: 8px 16px; border-radius: 20px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; }
+    .login-btn:hover { background: #0891B2; transform: translateY(-2px); text-decoration: none; color: white; }
+
+    /* Header section */
+    .page-header { background: linear-gradient(135deg, #0F172A, #334155); color: white; text-align: center; padding: 80px 20px; }
+    .page-header h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 10px; }
+    .page-header p { opacity: 0.9; }
+
+    /* Container */
+    .booking-container { max-width: 1200px; margin: -50px auto 60px; padding: 0 20px; }
+    .booking-grid { display: grid; grid-template-columns: 1fr 380px; gap: 40px; }
+
+    .card { background: white; border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+    .section-title { font-size: 1.6rem; font-weight: 700; color: #0F172A; margin-bottom: 20px; }
+
+    /* Form */
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #0B1220; }
+    .form-control { width: 100%; padding: 14px; border: 2px solid #E2E8F0; border-radius: 12px; font-size: 1rem; font-family: 'Poppins', sans-serif; transition: all 0.2s ease; background: #F8FAFC; }
+    .form-control:focus { border-color: #0F172A; outline: none; background: #fff; box-shadow: 0 0 0 3px rgba(6,182,212,0.15); }
+    .hint { font-size: 0.9rem; color: #64748B; }
+
+    .actions { display: flex; gap: 12px; margin-top: 10px; }
+    .btn { background: linear-gradient(135deg, #06B6D4, #0891B2); color: white; padding: 14px 22px; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s ease; }
+    .btn:hover { background: linear-gradient(135deg, #0E7490, #0C4A6E); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(6,182,212,0.25); }
+    .btn-secondary { background: #E2E8F0; color: #0B1220; }
+    .btn-secondary:hover { background: #CBD5E1; }
+
+    /* Sidebar info */
+    .info-list { display: grid; gap: 14px; }
+    .info-item { display: flex; gap: 12px; align-items: flex-start; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 14px; border-radius: 12px; }
+    .info-icon { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #0F172A, #334155); color: white; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+    .info-title { font-weight: 700; color: #0F172A; }
+    .info-desc { color: #475569; font-size: 0.95rem; }
+
+    /* Footer */
+    footer { background: #0F172A; color: white; padding: 40px 20px 20px; text-align: center; margin-top: 40px; }
+
+    @media (max-width: 968px) {
+      .booking-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <div class="logo">
+      <span>⚡</span>
+      Mahadeva Electronics
+    </div>
+    <button class="hamburger" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" style="display:none">☰</button>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="technician.html" class="active">Technician</a>
+      <a href="parts.html">Parts</a>
+    </nav>
+    <div class="user-section">
+      <div class="cart-icon" onclick="window.location.href='shopping cart.html'">
+        🛒
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+      <a href="login.html" class="login-btn">Login</a>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <style>
+    .hamburger { background: transparent; border: 2px solid rgba(255,255,255,0.6); color: #fff; border-radius: 10px; padding: 6px 10px; font-size: 1.1rem; cursor: pointer; }
+    .mobile-menu { position: fixed; top: 64px; left: 0; right: 0; background: linear-gradient(135deg, #0F172A, #334155); z-index: 999; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a { display: block; padding: 14px 18px; color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.08); font-weight: 600; }
+    .mobile-menu a:hover { background: rgba(255,255,255,0.08); color: #06B6D4; }
+    @media (max-width: 768px) {
+      .hamburger { display: inline-block !important; }
+      header { padding: 0.8rem 1rem; flex-wrap: wrap; gap: 10px; }
+      header .logo { font-size: 1.1rem; }
+      nav { display: none; }
+      .cart-icon { display: none; }
+      .user-section { gap: 10px; }
+      .login-btn { padding: 6px 12px; font-size: 0.9rem; }
+    }
+  </style>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="technician.html">Technician</a>
+    <a href="parts.html">Parts</a>
+    <a href="login.html">Login</a>
+  </div>
+
+  <!-- Header -->
+  <section class="page-header">
+    <h1 class="gradient-text">Book a Technician</h1>
+    <p>Fast, reliable service at your convenience</p>
+  </section>
+
+  <!-- Booking -->
+  <div class="booking-container">
+    <div class="booking-grid">
+      <!-- Form -->
+      <div class="card">
+        <h2 class="section-title gradient-text">Tell us your requirement</h2>
+        <form id="bookingForm" onsubmit="submitBooking(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullName">Full Name *</label>
+              <input type="text" id="fullName" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" class="form-control" pattern="[0-9]{10}" placeholder="10-digit number" required>
+              <div class="hint">We'll confirm via call/WhatsApp</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="device">Device *</label>
+              <select id="device" class="form-control" required>
+                <option value="">Select device</option>
+                <option>TV</option>
+                <option>Refrigerator</option>
+                <option>Washing Machine</option>
+                <option>Air Conditioner</option>
+                <option>Microwave</option>
+                <option>Mobile</option>
+                <option>Laptop</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="brand">Brand/Model</label>
+              <input type="text" id="brand" class="form-control" placeholder="e.g., Samsung UA55, iPhone 12">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="issue">Issue Description *</label>
+            <textarea id="issue" class="form-control" rows="3" required placeholder="Describe the problem (error code, symptoms, when it happens)"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="date">Preferred Date *</label>
+              <input type="date" id="date" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="time">Preferred Time *</label>
+              <select id="time" class="form-control" required>
+                <option value="">Select time slot</option>
+                <option>09:00 - 11:00</option>
+                <option>11:00 - 13:00</option>
+                <option>14:00 - 16:00</option>
+                <option>16:00 - 18:00</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="address">Address *</label>
+              <input type="text" id="address" class="form-control" required placeholder="House/Street/Area">
+            </div>
+            <div class="form-group">
+              <label for="city">City *</label>
+              <input type="text" id="city" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="pincode">Pincode *</label>
+              <input type="text" id="pincode" class="form-control" pattern="[0-9]{6}" required>
+            </div>
+            <div class="form-group">
+              <label for="urgency">Urgency</label>
+              <select id="urgency" class="form-control">
+                <option>Normal</option>
+                <option>Urgent</option>
+                <option>Emergency</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" style="display:flex; align-items:center; gap:10px;">
+            <input type="checkbox" id="consent" required>
+            <label for="consent" style="margin:0;">I agree to be contacted via call/WhatsApp for this booking</label>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn">Book Technician</button>
+            <button type="button" class="btn btn-secondary" onclick="saveDraft()">Save Details</button>
+            <button type="button" class="btn btn-secondary" onclick="clearForm()">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Info -->
+      <aside class="card">
+        <h2 class="section-title gradient-text">What to expect</h2>
+        <div class="info-list">
+          <div class="info-item">
+            <div class="info-icon">⏱️</div>
+            <div>
+              <div class="info-title">Quick confirmation</div>
+              <div class="info-desc">We confirm your slot within 10–30 minutes during working hours.</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">🧰</div>
+            <div>
+              <div class="info-title">Expert technicians</div>
+              <div class="info-desc">Brand-trained professionals with genuine parts and clear pricing.</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">💳</div>
+            <div>
+              <div class="info-title">Easy payment</div>
+              <div class="info-desc">Cash/UPI accepted. Invoice and warranty on services provided.</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Mahadeva Electronics | Built with ❤️</p>
+  </footer>
+
+  <script>
+    // No backend needed - bookings handled locally
+    const API_BASE = '';
+    document.addEventListener('DOMContentLoaded', function() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const cartCount = document.getElementById('cartCount');
+      if (cartCount) {
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        cartCount.textContent = totalItems;
+        cartCount.style.display = totalItems > 0 ? 'flex' : 'none';
+      }
+      
+      // Mobile menu functionality
+      initMobileMenu();
+    });
+
+    function initMobileMenu() {
+      const btn = document.getElementById('mobileMenuBtn');
+      const menu = document.getElementById('mobileMenu');
+      if (!btn || !menu) return;
+      
+      const toggle = () => {
+        const open = menu.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+      
+      btn.addEventListener('click', (e) => { e.stopPropagation(); toggle(); });
+      
+      // Close on outside click or scroll
+      document.addEventListener('click', (e) => {
+        if (!menu.classList.contains('open')) return;
+        if (!menu.contains(e.target) && e.target !== btn) menu.classList.remove('open');
+      });
+      
+      window.addEventListener('scroll', () => menu.classList.remove('open'));
+      
+      // Close when clicking a link
+      menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+    }
+
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const cartCount = document.getElementById('cartCount');
+      if (cartCount) {
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        cartCount.textContent = totalItems;
+        cartCount.style.display = totalItems > 0 ? 'flex' : 'none';
+      }
+    }
+
+    function saveDraft() {
+      const fields = ['fullName','phone','device','brand','issue','date','time','address','city','pincode','urgency'];
+      const data = {};
+      fields.forEach(id => { const el = document.getElementById(id); if (el) data[id] = el.value || ''; });
+      localStorage.setItem('bookingDraft', JSON.stringify(data));
+      alert('Details saved on this device.');
+    }
+
+    function clearForm() {
+      document.getElementById('bookingForm').reset();
+    }
+
+    async function submitBooking(event) {
+      event.preventDefault();
+      const get = id => (document.getElementById(id) || {}).value || '';
+      const name = get('fullName');
+      const phone = get('phone');
+      const device = get('device');
+      const brand = get('brand');
+      const issue = get('issue');
+      const date = get('date');
+      const time = get('time');
+      const address = get('address');
+      const city = get('city');
+      const pincode = get('pincode');
+      const urgency = get('urgency');
+
+      // Store booking locally for admin to see
+      try {
+        const booking = {
+          id: Date.now(),
+          customer_name: name,
+          phone,
+          device,
+          brand,
+          issue,
+          date,
+          time,
+          address: `${address}, ${city} - ${pincode}`,
+          urgency,
+          timestamp: new Date().toISOString(),
+          status: 'pending'
+        };
+        const existingBookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+        existingBookings.push(booking);
+        localStorage.setItem('bookings', JSON.stringify(existingBookings));
+      } catch(e) {
+        console.log('Could not save booking locally');
+      }
+
+      const message = `Hi Mahadeva Electronics!\n\n*Technician Booking Request*\n\n` +
+        `Name: ${name}\nPhone: ${phone}\nDevice: ${device}\nBrand/Model: ${brand}\n` +
+        `Issue: ${issue}\nPreferred: ${date} ${time}\n` +
+        `Address: ${address}, ${city} - ${pincode}\nUrgency: ${urgency}`;
+
+      const url = `https://wa.me/7975461791?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+      
+      alert('Booking submitted successfully! Opening WhatsApp for confirmation.');
+      
+      // Clear form after successful submission
+      document.getElementById('bookingForm').reset();
+      localStorage.removeItem('bookingDraft');
+    }
+  </script>
+</body>
+</html>
+
+
